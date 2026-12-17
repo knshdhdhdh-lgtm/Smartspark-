@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartSPARK | প্রতিদিনের স্মার্ট গ্যাজেট</title>
+
+<style>
+:root {
+  --navy: #101820;
+  --orange: #F47A21;
+  --white: #FFFFFF;
+  --bg: #F5F6F8;
+  --gray: #687582;
+  --border: #E8EBEF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--navy);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ANNOUNCEMENT */
+.announcement {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* HEADER */
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: 1250px;
+  margin: auto;
+  padding: 19px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--orange); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-actions a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #F5F6F8;
+  border: 1px solid #E8EBEF;
+  border-radius: 5px;
+  width: 290px;
+  height: 42px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 12px;
+  font-size: 13px;
+  color: #101820;
+}
+
+.search-box button {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  font-size: 22px;
+  color: #F47A21;
+}
+
+.search-results {
+  display: none;
+  position: absolute;
+  top: 48px;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #E8EBEF;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #10182015;
+  z-index: 200;
+}
+
+.search-results.active { display: block; }
+
+.search-results a {
+  display: block;
+  padding: 13px;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-results a:hover {
+  background: #F5F6F8;
+  color: #F47A21;
+}
+
+.search-results p {
+  padding: 15px;
+  font-size: 13px;
+  color: #687582;
+}
+
+/* CART */
+.cart-toggle {
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 4px;
+}
+
+.cart-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 200;
+}
+
+.cart-overlay.active { display: block; }
+
+.cart-drawer {
+  position: fixed;
+  right: -440px;
+  top: 0;
+  width: min(430px, 92%);
+  height: 100%;
+  background: #fff;
+  z-index: 201;
+  padding: 26px 22px;
+  transition: .3s;
+  overflow-y: auto;
+  box-shadow: -10px 0 40px #0002;
+}
+
+.cart-drawer.active { right: 0; }
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-header h2 {
+  font-size: 24px;
+  color: #101820;
+  font-weight: 800;
+}
+
+.cart-header button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #101820;
+  border: none;
+  font-size: 20px;
+}
+
+#cartItems { padding-top: 10px; }
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.cart-thumb {
+  min-width: 65px;
+  height: 65px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.cart-product-info { flex: 1; }
+
+.cart-product-info p {
+  margin: 5px 0 10px;
+  color: #777;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-control button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 18px;
+}
+
+.remove-cart {
+  min-width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #e34b35;
+  font-size: 16px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 65px 10px;
+}
+
+.empty-cart-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.empty-cart h3 {
+  color: #101820;
+  font-size: 20px;
+}
+
+.empty-cart p {
+  color: #777;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.empty-cart button {
+  background: #F47A21;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 5px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.cart-total {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #eee;
+  background: white;
+}
+
+.cart-total h3 {
+  font-size: 22px;
+  color: #101820;
+}
+
+.cart-total button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  background: var(--orange);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* HERO IMAGE SECTION (লেখার বদলে শুধু ছবি) */
+.hero {
+  background: var(--navy);
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+}
+
+/* SECTIONS */
+.section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.section-heading small {
+  color: var(--orange);
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin-top: 8px;
+}
+
+.section-heading a {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--orange);
+}
+
+/* CATEGORIES */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.category-card {
+  min-height: 145px;
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 6px;
+  transition: .25s;
+}
+
+.category-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-4px);
+}
+
+.category-icon {
+  font-size: 30px;
+  margin-bottom: 17px;
+}
+
+.category-card h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.category-card p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+/* PRODUCTS */
+.products { background: white; }
+
+.products-inner {
+  max-width: 1250px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.product-card {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image {
+  height: 205px;
+  background: #F0F2F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.product-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--orange);
+  color: white;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 3px;
+}
+
+.product-info {
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-info h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.product-info p {
+  color: var(--gray);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: auto;
+}
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.product-actions button {
+  width: 100%;
+  padding: 11px 8px;
+  border: none;
+  border-radius: 4px;
+  background: #101820;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-actions button:nth-child(2) { background: #F47A21; }
+.product-actions button:nth-child(3) { background: #2456a6; }
+
+/* TRUST */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  text-align: center;
+}
+
+.trust-item { padding: 25px 10px; }
+.trust-item span { font-size: 27px; }
+.trust-item h3 { font-size: 15px; margin: 12px 0 7px; }
+.trust-item p { font-size: 12px; color: var(--gray); }
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 55px 25px 20px;
+}
+
+.footer-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+}
+
+.footer-brand p {
+  color: #AEBBC6;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 320px;
+  margin-top: 17px;
+}
+
+footer h3 { font-size: 14px; margin-bottom: 18px; }
+footer ul { list-style: none; }
+footer li { margin-bottom: 13px; color: #B6C1CB; font-size: 13px; }
+
+.footer-bottom {
+  max-width: 1250px;
+  margin: 35px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #34404B;
+  color: #AAB5BF;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* PRODUCT DETAILS MODAL */
+.details-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,22,.72);
+  z-index: 9990;
+  overflow-y: auto;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.details-overlay.active { display: flex; }
+
+.details-popup {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  max-width: 650px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 0 0 85px;
+  border-radius: 12px;
+}
+
+.details-close {
+  position: sticky;
+  float: right;
+  top: 15px;
+  right: 15px;
+  margin: 15px 15px -55px 0;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #101820;
+  font-size: 23px;
+  box-shadow: 0 2px 12px #0002;
+}
+
+.details-main-image {
+  width: 100%;
+  height: 340px;
+  background: #f5f6f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.details-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.details-thumbnails {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.details-thumbnails img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: #f5f6f8;
+  flex-shrink: 0;
+}
+
+.details-thumbnails img.active { border-color: #F47A21; }
+
+.details-content { padding: 20px; }
+.details-content h2 { font-size: 23px; color: #101820; margin-bottom: 10px; }
+.details-rating { color: #f39b22; margin-bottom: 14px; }
+.details-price { font-size: 30px; font-weight: 800; color: #101820; margin: 14px 0; }
+
+.details-offer {
+  background: #fff3e9;
+  color: #e66c13;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.details-description { color: #666; line-height: 1.7; margin-bottom: 20px; }
+
+.details-bottom-actions {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 15px 20px 20px;
+  margin-top: 10px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.details-bottom-actions button {
+  flex: 1;
+  min-height: 50px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.details-buy { background: #f5f5f5; color: #222; }
+.details-add { background: #F47A21; color: white; }
+
+/* CHECKOUT MODAL */
+.checkout-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.checkout-overlay.active { display: flex; }
+
+.checkout-box {
+  background: white;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+  position: relative;
+}
+
+.checkout-box h2 { color: #101820; margin-bottom: 8px; }
+
+.checkout-box input,
+.checkout-box textarea,
+.checkout-box select {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.checkout-box textarea { min-height: 85px; }
+
+.checkout-box button[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  background: #F47A21;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.checkout-close {
+  float: right;
+  border: none;
+  background: none;
+  font-size: 24px;
+}
+
+.checkout-summary {
+  background: #f5f6f8;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 8px;
+}
+
+.checkout-summary p { margin-bottom: 6px; }
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .navbar { flex-wrap: wrap; }
+  .search-box { order: 3; width: 100%; }
+  .nav-links { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .navbar { padding: 17px 15px; }
+  .logo { font-size: 22px; }
+  .nav-actions { gap: 12px; }
+  .nav-actions a { font-size: 12px; }
+  .section, .products-inner { padding: 55px 15px; }
+  .section-heading h2 { font-size: 24px; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .category-card { padding: 17px; min-height: 130px; }
+  .product-grid { gap: 10px; }
+  .product-image { height: 140px; }
+  .product-info { padding: 12px; }
+  .product-info h3 { font-size: 13px; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+.hero {
+  position: relative;
+  background: var(--navy);
+  width: 100%;
+  overflow: hidden;
+}
+
+.banner-cta-btn {
+  position: absolute;
+  left:8%;
+  top:68%;
+  width: 29%;
+  height: 7%;
+  z-index: 5;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* জায়গা মেলাতে সাময়িকভাবে বর্ডার দেখতে চাইলে নিচের ২ লাইন চালু করতে পারেন, ঠিক হয়ে গেলে মুছে দেবেন */
+/* .banner-cta-btn { outline: 2px dashed #fff; } */
+.product-highlight {
+  outline: 2px solid var(--orange, #f47a21);
+  box-shadow: 0 0 0 5px rgba(244, 122, 33, 0.2);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  স্মার্ট গ্যাজেট ও আধুনিক লাইফস্টাইলের নির্ভরযোগ্য ঠিকানা — স্মার্টস্পার্কে স্বাগতম
+</div>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="logo">Smart<span>SPARK</span></a>
+
+    <div class="nav-links">
+      <a href="#">হোম</a>
+      <a href="#categories">ক্যাটাগরি</a>
+      <a href="#products">প্রোডাক্টসমূহ</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="productSearch" placeholder="গ্যাজেট বা ইলেকট্রনিক্স খুঁজুন..." autocomplete="off">
+      <button type="button" aria-label="খুঁজুন">⌕</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="nav-actions">
+      <a href="#products">দেখুন</a>
+      <a href="#footer">যোগাযোগ</a>
+      <button type="button" class="cart-toggle" onclick="toggleCart()">
+        🛒 কার্ট <span id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO BANNER IMAGE (এখানে আপনার আপলোড করা ছবির লিংক বসান) -->
+<section class="hero">
+  <img
+    src="https://i.imgur.com/ksYGPma.png"
+    alt="SmartSPARK স্মার্ট গ্যাজেট ও ইলেকট্রনিক্স কালেকশন"
+    class="hero-banner-img"
+  >
+  <a href="#products" class="banner-cta-btn" aria-label="পণ্য দেখুন"></a>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div>
+      <small>কালেকশন ঘুরে দেখুন</small>
+      <h2>ক্যাটাগরি অনুযায়ী শপিং</h2>
+    </div>
+    <a href="#products">সব দেখুন →</a>
+  </div>
+
+  <div class="category-grid">
+    <a href="#products" class="category-card">
+      <div class="category-icon">🎧</div>
+      <h3>স্মার্ট গ্যাজেট</h3>
+      <p>নতুন ও আধুনিক সব গ্যাজেট কালেকশন</p>
+    </a>
+    <a href="#products" class="category-card">
+      <div class="category-icon">📱</div>
+      <h3>মোবাইল অ্যাক্সেসরিজ</h3>
+      <p>আপনার ফোনের দরকারি সব অ্যাক্সেসরিজ</p>
+    </a>
+    <a href="#smart-home-product" class="category-card" onclick="highlightProduct('smart-home-product')">
+  <div class="category-icon">🏠</div>
+  <h3>স্মার্ট হোম</h3>
+  <p>ঘরকে আরও স্মার্ট ও আরামদায়ক করুন</p>
+
+    <a href="#products" class="category-card">
+      <div class="category-icon">⌨️</div>
+      <h3>কম্পিউটার অ্যাক্সেসরিজ</h3>
+      <p>কাজের ডেস্ক আরও গুছিয়ে নিন</p>
+    </a>
+    <a href="#products" class="category-card">
+      <div class="category-icon">🔊</div>
+      <h3>ইলেকট্রনিক্স</h3>
+      <p>প্রতিদিনের কাজের দারুণ সব ডিভাইস</p>
+    </a>
+    <a href="#products" class="category-card">
+      <div class="category-icon">⚡</div>
+      <h3>টেক এসেন্সিয়ালস</h3>
+      <p>নিত্যদিনের প্রয়োজনীয় টেক পণ্য</p>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="section-heading">
+      <div>
+        <small>আমাদের সেরা বাছাই</small>
+        <h2>জনপ্রিয় প্রোডাক্টসমূহ</h2>
+      </div>
+      <a href="#products">সব দেখুন →</a>
+    </div>
+
+    <div class="product-grid">
+      <article class="product-card" data-price="560" data-full-desc="🔦 Rechargeable Laser Pointer Light 303 – Long Range Flashlight
+
+  
+
+    জরুরি প্রয়োজনে ও অন্ধকারে চলাচলের জন্য ব্যবহার করুন Rechargeable Laser Pointer Light 303। এতে রয়েছে LED Light, Adjustable Beam, USB Charging এবং Rechargeable Battery সুবিধা। মজবুত Aluminum Alloy Body ও Handheld Design-এর কারণে বহন ও ব্যবহার করা সহজ।
+  
+
+  
+⭐ আকর্ষণীয় ফিচারসমূহ
+
+  
+    
+• Long Beam Distance: Supplier-এর তথ্য অনুযায়ী 1000 মিটার বা তার বেশি Beam Distance-এর দাবি।
+
+    
+• Adjustable Beam: প্রয়োজন অনুযায়ী আলোর Beam সমন্বয় করার সুবিধা।
+
+    
+• Rechargeable Battery: 18650 Battery ব্যবহার করা হয়েছে।
+
+    
+• USB Charging: USB-এর মাধ্যমে চার্জ করার সুবিধা।
+
+    
+• Powerful LED Light: উজ্জ্বল LED আলো, Supplier-এর দাবি অনুযায়ী 1000+ Lumens।
+
+    
+• Durable Body: মজবুত Aluminum Alloy Body।
+
+    
+• Push Button Switch: সহজে চালু ও বন্ধ করার ব্যবস্থা।
+
+    
+• IP55 Rating: Supplier-এর দেওয়া IP55 সুরক্ষা রেটিং।
+
+    
+• Portable Design: হাতে বহন করে ব্যবহার করা যায়।
+
+  
+
+  
+🏕️ কোথায় ব্যবহার করবেন?
+
+  
+    
+• বাসা ও জরুরি প্রয়োজনে।
+
+    
+• বিদ্যুৎ চলে গেলে অন্ধকারে আলো পেতে।
+
+    
+• ক্যাম্পিং ও outdoor activities-এ।
+
+    
+• রাতে চলাচল ও বিভিন্ন স্থানে আলো ফেলতে।
+
+    
+• গ্যারেজ, স্টোররুম ও অন্যান্য অন্ধকার জায়গায়।
+
+  
+
+  
+📋 প্রোডাক্ট স্পেসিফিকেশন
+
+  
+    
+• Product Name: Laser Pointer Light 303
+
+    
+• Product Type: Rechargeable LED Flashlight
+
+    
+• Model: 303
+
+    
+• Light Source: LED
+
+    
+• Brightness: 1000+ Lumens (Supplier Listed)
+
+    
+• Beam Distance: 1000M+ (Supplier Listed)
+
+    
+• Beam Pattern: Adjustable Beam
+
+    
+• Battery Type: 18650
+
+    
+• Power Source: Rechargeable Battery
+
+    
+• Charging Method: USB
+
+    
+• Working Time: 8–16 Hours
+
+    
+• Water Resistance: IP55 
+
+    
+• Body Material: Aluminum Alloy
+
+    
+• Switch Type: Push Button
+
+    
+• Color Temperature: 2700K Warm White (Supplier Listed)
+
+    
+• Mounting Type: Handheld
+
+  
+
+  
+✨ কেন এই Flashlight কিনবেন?
+
+  
+    
+• USB Rechargeable সুবিধা।
+
+    
+• Adjustable Beam-এর মাধ্যমে আলোর দিক ও ফোকাস পরিবর্তন।
+
+    
+• Aluminum Alloy Body।
+
+    
+• বাড়ি, ভ্রমণ ও জরুরি প্রয়োজনে ব্যবহারযোগ্য।
+
+    
+• সহজে বহনযোগ্য Handheld Design।
+
+    🔦 অন্ধকারে আলো ও জরুরি প্রয়োজনে সঙ্গে রাখুন Rechargeable 303 Flashlight। ব্যবহারিক ডিজাইন ও USB Charging সুবিধার জন্য আজই অর্ডার করুন!" data-images="https://reselldeal.com/uploads/products/84181865-a318-4e6d-b2a2-230c4039ee23.png|https://reselldeal.com/uploads/products/e93c30e9-3550-4cc8-8da2-96824de77769.jpg|https://reselldeal.com/uploads/products/dc3560b6-76e5-4b1f-a82c-09da32472517.png|https://reselldeal.com/uploads/products/356cf827-2c00-4847-a823-f1fe0a0a832f.png">
+        <div class="product-image">
+          <span class="product-label">হট ডিল</span>
+          <img src="https://reselldeal.com/uploads/products/84181865-a318-4e6d-b2a2-230c4039ee23.png" alt="TSM Laser 303">
+        </div>
+        <div class="product-info">
+          <h3>TSM Laser 303</h3>
+          <p>প্রেজেন্টেশন ও আউটডোর ব্যবহারের জন্য রিচার্জেবল হাই-পাওয়ার লেজার পয়েন্টার।</p>
+          <div class="price">৳৫৬০</div>
+          <div class="product-actions">
+            <button type="button" onclick="showProductDetails('TSM Laser 303')">বিস্তারিত দেখুন</button>
+            <button type="button" onclick="addToCart('TSM Laser 303', 560)">কার্টে যোগ করুন</button>
+            <button type="button" onclick="buyNow('TSM Laser 303', 560)">এখনই কিনুন</button>
+          </div>
+        </div>
+      </article>
+<article class="product-card" data-price="790" data-full-desc="Digital Quran Speaker with Remote Control and Night Light | রিমোট কন্ট্রোল ও নাইট লাইটসহ ডিজিটাল কুরআন স্পিকারঘরের পরিবেশকে আরও সুন্দর ও ইসলামিক আবহে সাজাতে নিয়ে আসুন আকর্ষণীয় মিহরাব ডিজাইনের Digital Quran Speaker। 🕌✨
+
+এই ডিজিটাল কুরআন প্লেয়ারের মাধ্যমে রিমোট কন্ট্রোল অথবা বিল্ট-ইন বাটন ব্যবহার করে সহজেই পবিত্র কুরআনের তিলাওয়াত শুনতে পারবেন। পাশাপাশি এর সফট লাইট ঘরে তৈরি করবে স্নিগ্ধ ও প্রশান্তিময় পরিবেশ। এটি একই সঙ্গে কুরআন শোনার স্পিকার এবং সুন্দর একটি নাইট ল্যাম্প হিসেবেও ব্যবহার করা যায়।
+
+⭐ প্রোডাক্টের প্রধান বৈশিষ্ট্য
+
+• 
+🕌 আকর্ষণীয় ইসলামিক মিহরাব ডিজাইন
+
+• 
+📖 ডিজিটাল কুরআন তিলাওয়াত শোনার সুবিধা
+
+• 
+🎮 রিমোট কন্ট্রোলের মাধ্যমে পরিচালনা
+
+• 
+🔘 সরাসরি বাটন দিয়েও নিয়ন্ত্রণ করা যায়
+
+• 
+💡 সফট নাইট লাইট ও ল্যাম্পের সুবিধা
+
+• 
+🏡 ঘরের ইসলামিক কর্নার সাজানোর জন্য উপযোগী
+
+🌙 বিশেষ আকর্ষণ (Highlights)
+
+• 
+পবিত্র কুরআনের তিলাওয়াত শোনার ব্যবস্থা।
+
+• 
+মৃদু আলো ঘরে তৈরি করে আরামদায়ক পরিবেশ।
+
+• 
+স্পিকার ও নাইট লাইটের চমৎকার সমন্বয়।
+
+• 
+রিমোট কন্ট্রোলের মাধ্যমে সহজ পরিচালনা।
+
+🏠 কোথায় ব্যবহার করবেন?
+
+• 
+ঘরের ইসলামিক কর্নারে।
+
+• 
+বেডরুম বা ড্রয়িং রুমে।
+
+• 
+নামাজের স্থান বা ইবাদতের কর্নারে।
+
+• 
+কুরআন তিলাওয়াত শোনার জন্য।
+
+• 
+নাইট ল্যাম্প বা ডেকোরেশন লাইট হিসেবে।
+
+🎁 কেন এই Digital Quran Speaker কিনবেন?
+
+একটি প্রোডাক্টেই পাচ্ছেন কুরআন তিলাওয়াত শোনার সুবিধা এবং সুন্দর নাইট লাইটের ব্যবহার। আকর্ষণীয় মিহরাব ডিজাইন আপনার ঘরের সৌন্দর্য বাড়ানোর পাশাপাশি তৈরি করবে একটি ইসলামিক আবহ।
+
+প্রিয়জনদের জন্যও হতে পারে একটি সুন্দর ও অর্থবহ উপহার।
+
+আপনার ঘরে ইসলামিক সৌন্দর্য ও প্রশান্তিময় পরিবেশ আনতে আজই সংগ্রহ করুন Digital Quran Speaker with Remote Control and Night Light। "data-images="https://images.reselldeal.com/products/13be79a9-eb61-438a-aa28-366ec47015ce.jpg|https://images.reselldeal.com/products/9b00dcdc-f706-4bbc-9737-ae30a1d214fb.jpg|https://images.reselldeal.com/products/4cfef2af-69f2-4219-adc3-9ef076bb0a2e.jpg|https://images.reselldeal.com/products/39756246-113f-4c35-8631-9536366e3776.jpg">
+        <div class="product-image">
+          <span class="product-label">হট ডিল</span>
+          <img src="https://images.reselldeal.com/products/5f88748c-ae53-4db6-aa2c-849e4704b796.jpg" alt="prayer">
+        </div>
+        <div class="product-info">
+          <h3>রিমোট কন্ট্রোল ও নাইট লাইটসহ ডিজিটাল কুরআন স্পিকার</h3>
+          <p>প্রেজেন্টেশন ও আউটডোর ব্যবহারের জন্য রিচার্জেবল হাই-পাওয়ার লেজার পয়েন্টার।</p>
+          <div class="price">৳790</div>
+          <div class="product-actions">
+            <button type="button" onclick="showProductDetails('রিমোট কন্ট্রোল ও নাইট লাইটসহ ডিজিটাল কুরআন স্পিকার')">বিস্তারিত দেখুন</button>
+            <button type="button" onclick="addToCart('রিমোট কন্ট্রোল ও নাইট লাইটসহ ডিজিটাল কুরআন স্পিকার', 790)">কার্টে যোগ করুন</button>
+         
+         
+         
+         
+            <button type="button" onclick="buyNow('রিমোট কন্ট্রোল ও নাইট লাইটসহ ডিজিটাল কুরআন স্পিকার',790 )">এখনই কিনুন</button>
+          </div>
+        </div>
+      </article>
+<article class="product-card" data-price="১৬০০" data-full-desc="🔥𝗠𝗶𝗻𝗶 𝗛𝗗 𝗩𝗶𝗱𝗲𝗼 𝗖𝗮𝗺𝗲𝗿𝗮 𝗙𝗼𝗿 𝗞𝗶𝗱𝘀🔥
+ফিচার সমূহ:✅Take Photos✅Record Videos✅1080P Camera✅2.0-inch IPS Screen✅Built In Photo Frames✅Support 32G Card✅Rechargeable Battery✅Compact & Cute Design✅Easy To Carry✅Food Grade Material✅Comfortable Hand Feelingযা যা ভিতরে থাকবে✅1 x Camera✅1 x USB Charging Cable✅1 x User Manual" data-images="https://images.reselldeal.com/products/d6765f2e-79a5-46c8-a1c5-f73e66cacb73.jpg|https://images.reselldeal.com/products/555f0742-61e3-4848-93e5-043952da126a.jpg|https://images.reselldeal.com/products/77aadf89-4c03-4bb0-afb2-43592f9420da.jpg|https://images.reselldeal.com/products/70ba9973-3b40-4321-b041-33bd7a6593dd.jpg|https://images.reselldeal.com/products/93076ca1-9a2c-4abd-8aba-f26bf593c997.jpg">
+  <div class="product-image">
+    <span class="product-label">নতুন</span>
+    <img src="https://images.reselldeal.com/products/d6765f2e-79a5-46c8-a1c5-f73e66cacb73.jpg" alt="প্রোডাক্টের নাম">
+  </div>
+  <div class="product-info">
+    <h3>Mini HD camera</h3>
+    <p>Mini HD camera</p>
+    <div class="price">৳১৬০০</div>
+    <div class="product-actions">
+      <button type="button" onclick="showProductDetails('Mini HD camera')">বিস্তারিত দেখুন</button>
+      <button type="button" onclick="addToCart('>Mini HD camera',1600)">কার্টে যোগ করুন</button>
+      <button type="button" onclick="buyNow('Mini HD camera',1600)">এখনই কিনুন</button>
+    </div>
+  </div>
+</article>
+
+<article id="smart-home-product" class="product-card" data-category="smart-home" data-price="690" data-full-desc="Kitchen Ideas 16 in 1 Veggie Slicer – Multi-Functional Vegetable Cutter & Chopper
+
+🥕 একটি সেটেই ১৬ ধরনের সুবিধা! রান্নার প্রস্তুতি হবে আরও সহজ, দ্রুত ও ঝামেলামুক্ত।
+
+প্রতিদিনের রান্নার জন্য পেঁয়াজ, আলু, গাজর, শসা কিংবা অন্যান্য সবজি কাটতে অনেক সময় ব্যয় হয়? আপনার রান্নাঘরের কাজ সহজ করতে নিয়ে আসুন Kitchen Ideas 16 in 1 Veggie Slicer।
+
+এই মাল্টিফাংশনাল ভেজিটেবল কাটার সেট দিয়ে সহজেই সবজি Slice, Dice, Shred ও Grate করতে পারবেন। এতে রয়েছে ধারালো Stainless Steel Blades, স্বচ্ছ Storage Container এবং Finger Guard। বিদ্যুৎ ছাড়াই হাতে ব্যবহার করা যায়।
+
+⭐ Key Features – বিশেষ বৈশিষ্ট্য
+
+• 
+16 in 1 Complete Set: একটি সেটেই পাচ্ছেন বিভিন্ন ধরনের ব্লেড ও প্রয়োজনীয় এক্সেসরিজ।
+
+• 
+Multi-Functional Cutting: Slice, Dice, Shred ও Grate করার সুবিধা।
+
+• 
+Sharp Stainless Steel Blades: দ্রুত ও সহজে সবজি কাটার জন্য ধারালো স্টেইনলেস স্টিল ব্লেড।
+
+• 
+Transparent Storage Container: কাটা সবজি সরাসরি কন্টেইনারে জমা হয়।
+
+• 
+Finger Guard Protection: ফুড হোল্ডার ব্যবহার করে ব্লেড থেকে আঙুল দূরে রাখতে সাহায্য করে।
+
+• 
+Multiple Food Compatibility: পেঁয়াজ, আলু, গাজর, শসা, টমেটো, বাঁধাকপি ও বিভিন্ন ফলমূল কাটার উপযোগী।
+
+• 
+Manual Operation: বিদ্যুৎ বা ব্যাটারির প্রয়োজন নেই।
+
+• 
+Easy to Clean: সহজে পরিষ্কার করা যায় এবং কম জায়গায় সংরক্ষণ করা যায়।
+
+🥗 What Can You Do With It?
+
+• 
+পেঁয়াজ ও অন্যান্য সবজি স্লাইস করতে পারবেন।
+
+• 
+আলু ও সবজি ছোট ছোট ডাইস করতে পারবেন।
+
+• 
+গাজর ও শসা শ্রেড করতে পারবেন।
+
+• 
+বিভিন্ন সবজি ও ফল গ্রেট করতে পারবেন।
+
+• 
+সালাদ ও রান্নার উপকরণ দ্রুত প্রস্তুত করতে পারবেন।
+
+📦 Package Includes – প্যাকেজে যা থাকছে
+
+• 
+1 × Veggie Slicer Body & Lid
+
+• 
+1 × Transparent Storage Container
+
+• 
+Multiple Blade Sets (Slice, Dice, Shred & Grate)
+
+• 
+1 × Food Holder
+
+• 
+1 × Cleaning Fork/Brush
+
+🎯 কেন কিনবেন Kitchen Ideas 16 in 1 Veggie Slicer?
+
+রান্নার আগে সবজি কাটার ঝামেলা কমাতে এবং সময় বাঁচাতে এটি হতে পারে আপনার রান্নাঘরের একটি প্রয়োজনীয় কিচেন গ্যাজেট। এক সেটেই বিভিন্ন কাটিং সুবিধা থাকায় আলাদা আলাদা টুল ব্যবহারের প্রয়োজন কমে যায়।
+
+Kitchen Ideas 16 in 1 Veggie Slicer – Smart Kitchen, Easy Cooking! 🥕✨
+
+Safety Tips: ব্লেডগুলো অত্যন্ত ধারালো। ব্যবহারের সময় Finger Guard ব্যবহার করুন এবং পরিষ্কার করার সময় সতর্ক থাকুন। শিশুদের নাগালের বাইরে রাখুন।।" data-images="https://images.reselldeal.com/products/ad949947-38ad-4808-abb3-71c8c8da2947.webp|https://images.reselldeal.com/products/9a6e1a4e-fd0b-43f1-8dd6-45bed42715af.jpg">
+  <div class="product-image">
+    <span class="product-label">স্মার্ট হোম</span>
+    <img src="https://images.reselldeal.com/products/ad949947-38ad-4808-abb3-71c8c8da2947.webp" alt="Kitchen Ideas 16 in 1 Veggie Slicer">
+  </div>
+  <div class="product-info">
+    <h3>Kitchen Ideas 16 in 1 Veggie Slicer</h3>
+    <p>১৬-ইন-১ মাল্টি-ফাংশনাল ভেজিটেবল স্লাইসার ও চপার সেট।</p>
+    <div class="price">৳৬৯০</div>
+    <div class="product-actions">
+      <button type="button" onclick="showProductDetails('Kitchen Ideas 16 in 1 Veggie Slicer')">বিস্তারিত দেখুন</button>
+      <button type="button" onclick="addToCart('Kitchen Ideas 16 in 1 Veggie Slicer', 690)">কার্টে যোগ করুন</button>
+      <button type="button" onclick="buyNow('Kitchen Ideas 16 in 1 Veggie Slicer', 690)">এখনই কিনুন</button>
+    </div>
+  </div>
+</article>
+<article id="smart-home-product" class="product-card" data-category="smart-home" data-price="690" data-full-desc="HOCO E103 Anti-Lost Smart Tracker (Tiger)
+
+আপনার চাবি, মানিব্যাগ, ব্যাগ কিংবা লাগেজ হারিয়ে যাওয়ার দুশ্চিন্তা এবার দূর করুন! HOCO E103 (Tiger) একটি আধুনিক ও কমপ্যাক্ট Anti-Lost Smart Bluetooth Tracker, যা Apple Find My এবং Google Find My Device নেটওয়ার্ক সাপোর্ট করে। ফলে iPhone কিংবা Android স্মার্টফোনের মাধ্যমে সহজেই আপনার গুরুত্বপূর্ণ জিনিসপত্রের সর্বশেষ অবস্থান খুঁজে পেতে পারবেন।
+
+ছোট, হালকা ও স্টাইলিশ ডিজাইনের এই স্মার্ট ট্র্যাকারটি দৈনন্দিন ব্যবহারের জন্য অত্যন্ত সুবিধাজনক।
+
+⭐ মূল বৈশিষ্ট্যসমূহ (Key Features)
+
+• 
+Model: HOCO E103 (Tiger)
+
+• 
+Dual Network Support: Apple Find My এবং Google Find My Device সাপোর্ট।
+
+• 
+Wide Compatibility: iOS ও Android ডিভাইসের সঙ্গে ব্যবহারযোগ্য।
+
+• 
+Compact Design: মাত্র 31 × 31 × 9mm সাইজের ছোট ও হালকা ডিজাইন।
+
+• 
+Lightweight: ওজন মাত্র ৭ গ্রাম (প্রায়)।
+
+• 
+Durable Body: মজবুত ABS বডি এবং বিল্ট-ইন অ্যাটাচমেন্ট লুপ।
+
+• 
+Replaceable Battery: CR2032 পরিবর্তনযোগ্য কয়েন ব্যাটারি।
+
+• 
+Long Battery Life: একবার ব্যাটারি ব্যবহার করে সর্বোচ্চ ৮–১০ মাস পর্যন্ত ব্যাকআপ (ব্যবহারভেদে)।
+
+📍 কোথায় ব্যবহার করবেন?
+
+• 
+🔑 চাবি ও Keychain
+
+• 
+👛 মানিব্যাগ
+
+• 
+🎒 স্কুল বা অফিস ব্যাগ
+
+• 
+🧳 ট্রাভেল লাগেজ ও স্যুটকেস
+
+• 
+🚲 সাইকেল
+
+• 
+🐾 পোষা প্রাণীর কলার
+
+📦 প্যাকেজে যা থাকছে
+
+• 
+১ × HOCO E103 Anti-Lost Smart Tracker
+
+• 
+১ × User Manual
+
+কেন কিনবেন HOCO E103?
+
+ছোট আকার, মাত্র ৭ গ্রাম ওজন, দীর্ঘ ব্যাটারি ব্যাকআপ এবং Apple ও Android উভয় প্ল্যাটফর্মের সাপোর্টের কারণে এটি আপনার প্রতিদিনের গুরুত্বপূর্ণ জিনিসপত্র সুরক্ষিত রাখতে একটি সুবিধাজনক স্মার্ট অ্যাক্সেসরি"         
+data-images="https://images.reselldeal.com/products/07e572a0-e603-4294-99db-6e9eaaa4501a.webp">
+  <div class="product-image">
+    <span class="product-label">স্মার্ট হোম</span>
+    <img src="https://images.reselldeal.com/products/07e572a0-e603-4294-99db-6e9eaaa4501a.webp" alt="Kitchen Ideas 16 in 1 Veggie Slicer">
+  </div>
+  <div class="product-info">
+    <h3>Hoco E103 Anti-Lost Smart Tracker</h3>
+    <p>Hoco E103 Anti-Lost Smart Tracker</p>
+    <div class="price">850</div>
+    <div class="product-actions">
+      <button type="button" onclick="showProductDetails('Hoco E103 Anti-Lost Smart Tracker')">বিস্তারিত দেখুন</button>
+      <button type="button" onclick="addToCart('Hoco E103 Anti-Lost Smart Tracker', 850)">কার্টে যোগ করুন</button>
+      <button type="button" onclick="buyNow('Hoco E103 Anti-Lost Smart Tracker', 850)">এখনই কিনুন</button>
+    </div>
+  </div>
+</article>
+
+
+
+       </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section" id="about">
+  <div class="section-heading">
+    <div>
+      <small>স্মার্টস্পার্ক অভিজ্ঞতা</small>
+      <h2>কেনাকাটা হোক আরও সহজ ও স্মার্ট</h2>
+    </div>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span>📦</span>
+      <h3>সারা দেশে ডেলিভারি</h3>
+      <p>বাংলাদেশের যেকোনো প্রান্তে দ্রুত হোম ডেলিভারি</p>
+    </div>
+    <div class="trust-item">
+      <span>💳</span>
+      <h3>সহজ পেমেন্ট সুবিধা</h3>
+      <p>ঝামেলামুক্ত ও নিরাপদ অর্ডার প্রক্রিয়া</p>
+    </div>
+    <div class="trust-item">
+      <span>🤝</span>
+      <h3>কাস্টমার সাপোর্ট</h3>
+      <p>সঠিক গ্যাজেট বেছে নিতে আমরা আছি আপনার পাশে</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">Smart<span>SPARK</span></a>
+      <p>আধুনিক গ্যাজেট ও দৈনন্দিন টেক অ্যাক্সেসরিজের বিশ্বস্ত ঠিকানা স্মার্টস্পার্ক।</p>
+    </div>
+
+    <div>
+      <h3>দ্রুত লিংক</h3>
+      <ul>
+        <li><a href="#">হোম</a></li>
+        <li><a href="#categories">ক্যাটাগরি</a></li>
+        <li><a href="#products">প্রোডাক্টসমূহ</a></li>
+        <li><a href="#about">আমাদের সম্পর্কে</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>যোগাযোগ</h3>
+      <ul>
+        <li>হোয়াটসঅ্যাপ: +8801927755055</li>
+        <li>ইমেইল: support@smartspark.example</li>
+        <li>বাংলাদেশ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © ২০২৬ SmartSPARK। সর্বস্বত্ব সংরক্ষিত।
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>আপনার কার্ট</h2>
+    <button type="button" onclick="toggleCart()">✕</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    <h3>মোট: ৳<span id="cartTotal">0</span></h3>
+    <button type="button" onclick="checkout()">চেকআউটে যান →</button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="details-overlay" id="detailsOverlay" onclick="closeProductDetails()">
+  <div class="details-popup" onclick="event.stopPropagation()">
+    <button type="button" class="details-close" onclick="closeProductDetails()">×</button>
+
+    <div class="details-main-image" id="detailMainWrap">
+      <img id="detailMainImage" src="" alt="প্রোডাক্টের ছবি">
+    </div>
+
+    <div class="details-thumbnails" id="detailThumbnails"></div>
+
+    <div class="details-content">
+      <h2 id="detailName">প্রোডাক্টের নাম</h2>
+      <div class="details-rating">★★★★★ <span>৫.০ | কাস্টমার রিভিউ</span></div>
+      <div class="details-price" id="detailPrice">৳০</div>
+      <div class="details-offer">বিশেষ অফার — দ্রুত ডেলিভারি সুবিধা রয়েছে</div>
+      <p class="details-description" id="detailDescription">প্রোডাক্টের বিস্তারিত বিবরণ এখানে দেখা যাবে।</p>
+    </div>
+
+    <div class="details-bottom-actions">
+      <button type="button" class="details-buy" onclick="detailsBuyNow()">এখনই কিনুন</button>
+      <button type="button" class="details-add" onclick="detailsAddToCart()">কার্টে যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkoutOverlay" onclick="closeCheckout()">
+  <div class="checkout-box" onclick="event.stopPropagation()">
+    <button type="button" class="checkout-close" onclick="closeCheckout()">✕</button>
+
+    <h2>চেকআউট</h2>
+    <p>অর্ডার সম্পন্ন করতে নিচের তথ্যগুলো পূরণ করুন</p>
+
+    <form id="checkoutForm">
+      <input type="text" id="customerName" placeholder="আপনার পূর্ণ নাম" required>
+      <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর" required>
+      <textarea id="customerAddress" placeholder="বিস্তারিত ডেলিভারি ঠিকানা" required></textarea>
+
+      <label for="deliveryArea">ডেলিভারি এলাকা</label>
+      <select id="deliveryArea" required>
+        <option value="">ডেলিভারি এলাকা নির্বাচন করুন</option>
+        <option value="inside">ঢাকার ভেতরে — ৳৬০</option>
+        <option value="outside">ঢাকার বাইরে — ৳১২০</option>
+      </select>
+
+      <div class="checkout-summary">
+        <p>সাবটোটাল: ৳<span id="checkoutSubtotal">0</span></p>
+        <p>ডেলিভারি চার্জ: ৳<span id="deliveryCharge">0</span></p>
+        <h3>সর্বমোট: ৳<span id="checkoutTotal">0</span></h3>
+      </div>
+
+      <h3>বিকাশ অ্যাডভান্স পেমেন্ট</h3>
+      <p>এই নম্বর এ ডেলিভারি চার্জ সেন্ড মানি করুন:01937283132 বিকাশ/ নগদ</p>
+      <input type="tel" id="bkashSender" placeholder="আপনার বিকাশ নম্বর" required>
+      <input type="text" id="bkashTrx" placeholder="ট্রানজেকশন আইডি (TrxID)" required>
+<label for="customerNote">অর্ডার নোট (ঐচ্ছিক)</label>
+<textarea
+  id="customerNote"
+  placeholder="যেমন: কালার পছন্দ, ডেলিভারির সময় বা বিশেষ কোনো নির্দেশনা..."
+></textarea>
+      <button type="submit">অর্ডার কনফার্ম করুন</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const searchInput = document.getElementById("productSearch");
+const searchResults = document.getElementById("searchResults");
+
+searchInput.addEventListener("input", function() {
+  const query = this.value.trim().toLowerCase();
+
+  if (!query) {
+    searchResults.classList.remove("active");
+    return;
+  }
+
+  const products = [...document.querySelectorAll(".product-card")];
+  const matches = products.filter(product =>
+    product.innerText.toLowerCase().includes(query)
+  );
+
+  searchResults.innerHTML = matches.length
+    ? matches.map(product => {
+        const name = product.querySelector("h3").innerText.trim();
+        return `<a href="#products" onclick="showProductDetails('${name.replace(/'/g, "\\'")}')">${name}</a>`;
+      }).join("")
+    : "<p>কোনো প্রোডাক্ট পাওয়া যায়নি।</p>";
+
+  searchResults.classList.add("active");
+});
+
+document.addEventListener("click", function(e) {
+  if (!e.target.closest(".search-box")) {
+    searchResults.classList.remove("active");
+  }
+});
+
+let cart = [];
+
+function toggleCart() {
+  document.getElementById("cartDrawer").classList.toggle("active");
+  document.getElementById("cartOverlay").classList.toggle("active");
+}
+
+function addToCart(name, price) {
+  const numericPrice = Number(price) || 0;
+  const item = cart.find(p => p.name === name);
+
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ name, price: numericPrice, qty: 1 });
+  }
+
+  renderCart();
+  document.getElementById("cartDrawer").classList.add("active");
+  document.getElementById("cartOverlay").classList.add("active");
+}
+
+function getProductIcon(name) {
+  const n = name.toLowerCase();
+  if (n.includes("earbud") || n.includes("ইয়ারবাড")) return "🎧";
+  if (n.includes("watch") || n.includes("ওয়াচ")) return "⌚";
+  if (n.includes("power") || n.includes("পাওয়ার")) return "🔋";
+  if (n.includes("mouse") || n.includes("মাউস")) return "🖱️";
+  if (n.includes("laser") || n.includes("লেজার")) return "🔦";
+  return "📦";
+}
+
+function renderCart() {
+  let html = "";
+  let total = 0;
+  let count = 0;
+
+  if (cart.length === 0) {
+    html = `
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <h3>আপনার কার্ট খালি</h3>
+        <p>এখনও কোনো প্রোডাক্ট যুক্ত করা হয়নি।</p>
+        <button type="button" onclick="toggleCart()">শপিং চালিয়ে যান</button>
+      </div>
+    `;
+  } else {
+    cart.forEach((item, i) => {
+      total += item.price * item.qty;
+      count += item.qty;
+      const icon = getProductIcon(item.name);
+
+      html += `
+        <div class="cart-item">
+          <div class="cart-thumb">${icon}</div>
+          <div class="cart-product-info">
+            <b>${item.name}</b>
+            <p>৳${item.price}</p>
+            <div class="quantity-control">
+              <button type="button" onclick="changeQty(${i}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="changeQty(${i}, 1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="remove-cart" onclick="removeItem(${i})">✕</button>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById("cartItems").innerHTML = html;
+  document.getElementById("cartTotal").textContent = total;
+  document.getElementById("cartCount").textContent = count;
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function changeQty(index, amount) {
+  cart[index].qty += amount;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+  renderCart();
+}
+
+function buyNow(name, price) {
+  cart = [{ name, price: Number(price) || 0, qty: 1 }];
+  renderCart();
+  document.getElementById("cartDrawer").classList.add("active");
+  document.getElementById("cartOverlay").classList.add("active");
+}
+
+function showProductDetails(name) {
+  const cards = document.querySelectorAll(".product-card");
+  let product = null;
+
+  cards.forEach(card => {
+    const title = card.querySelector("h3")?.textContent.trim();
+    if (title === name) product = card;
+  });
+
+  if (!product) return;
+
+  const price = Number(product.dataset.price) || 0;
+  const desc =
+  product.dataset.fullDesc?.trim() ||
+  product.querySelector("p")?.textContent.trim() ||
+  "";
+
+  window.smartSparkDetailsProduct = { name, price };
+
+  document.getElementById("detailName").textContent = name;
+  document.getElementById("detailDescription").textContent = desc;
+  document.getElementById("detailPrice").textContent = "৳" + price;
+
+  const mainWrap = document.getElementById("detailMainWrap");
+  const mainImage = document.getElementById("detailMainImage");
+  const thumbnails = document.getElementById("detailThumbnails");
+
+  const images = (product.dataset.images || "")
+    .split("|")
+    .map(url => url.trim())
+    .filter(url => url.startsWith("http"));
+
+  thumbnails.innerHTML = "";
+
+  if (images.length > 0) {
+    mainImage.style.display = "block";
+    mainImage.src = images[0];
+    mainImage.alt = name;
+
+    images.forEach((url, index) => {
+      const thumb = document.createElement("img");
+      thumb.src = url;
+      thumb.alt = name;
+      if (index === 0) thumb.classList.add("active");
+
+      thumb.onclick = () => {
+        mainImage.src = url;
+        thumbnails.querySelectorAll("img").forEach(item => item.classList.remove("active"));
+        thumb.classList.add("active");
+      };
+
+      thumbnails.appendChild(thumb);
+    });
+  } else {
+    mainImage.style.display = "none";
+    mainImage.removeAttribute("src");
+    mainWrap.innerHTML = `<span style="font-size:80px;">${getProductIcon(name)}</span><img id="detailMainImage" src="" alt="" style="display:none;">`;
+  }
+
+  document.getElementById("detailsOverlay").classList.add("active");
+}
+
+function detailsAddToCart() {
+  const p = window.smartSparkDetailsProduct;
+  if (p) {
+    closeProductDetails();
+    addToCart(p.name, p.price);
+  }
+}
+
+function detailsBuyNow() {
+  const p = window.smartSparkDetailsProduct;
+  if (p) {
+    closeProductDetails();
+    buyNow(p.name, p.price);
+  }
+}
+
+function closeProductDetails() {
+  document.getElementById("detailsOverlay").classList.remove("active");
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("আপনার কার্ট খালি রয়েছে!");
+    return;
+  }
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  document.getElementById("deliveryArea").value = "";
+  document.getElementById("checkoutSubtotal").textContent = subtotal;
+  document.getElementById("deliveryCharge").textContent = 0;
+  document.getElementById("checkoutTotal").textContent = subtotal;
+
+  document.getElementById("checkoutOverlay").classList.add("active");
+}
+
+function closeCheckout() {
+  document.getElementById("checkoutOverlay").classList.remove("active");
+}
+
+document.getElementById("deliveryArea").addEventListener("change", function() {
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const delivery = this.value === "inside" ? 60 : this.value === "outside" ? 120 : 0;
+
+  document.getElementById("deliveryCharge").textContent = delivery;
+  document.getElementById("checkoutTotal").textContent = subtotal + delivery;
+});
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!cart || !cart.length) {
+    alert("আপনার কার্ট খালি রয়েছে!");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+ const address = document.getElementById("customerAddress").value.trim();
+  const note = document.getElementById("customerNote")?.value.trim() || "";
+  const area = document.getElementById("deliveryArea").value;
+  const sender = document.getElementById("bkashSender").value.trim();
+  const trx = document.getElementById("bkashTrx").value.trim();
+
+  if (!area) {
+    alert("অনুগ্রহ করে ডেলিভারি এলাকা নির্বাচন করুন।");
+    return;
+  }
+
+  const delivery = area === "inside" ? 60 : 120;
+  const areaLabel = area === "inside" ? "ঢাকার ভেতরে" : "ঢাকার বাইরে";
+  const subtotal = cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
+  const total = subtotal + delivery;
+
+  const items = cart.map(item =>
+    item.name + " × " + item.qty + " = ৳" + (Number(item.price) * Number(item.qty))
+  ).join("\n");
+
+ const message =
+    "SMARTSPARK ORDER\n\n" +
+    "নাম: " + name + "\n" +
+    "মোবাইল: " + phone + "\n" +
+    "ঠিকানা: " + address + "\n" +
+    "এলাকা: " + areaLabel +
+    (note ? "\nনোট: " + note : "") + "\n\n" +
+    "প্রোডাক্টসমূহ:\n" + items + "\n\n" +
+    "সাবটোটাল: ৳" + subtotal +
+    "\nডেলিভারি চার্জ: ৳" + delivery +
+    "\nসর্বমোট: ৳" + total +
+    "\n\nbKash নম্বর: " + sender +
+    "\nTransaction ID: " + trx;
+
+  const whatsappNumber = "8801927755055";
+  const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+
+  window.location.href = url;
+});
+
+renderCart();
+function highlightProduct(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  target.classList.remove("product-highlight");
+  void target.offsetWidth; // অ্যানিমেশন রিসেট করার জন্য
+  target.classList.add("product-highlight");
+
+  setTimeout(() => {
+    target.classList.remove("product-highlight");
+  }, 2000);
+}
+</script>
+</body>
+</html>
